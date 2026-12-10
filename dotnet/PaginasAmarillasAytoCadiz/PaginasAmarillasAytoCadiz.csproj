@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>PaginasAmarillasAytoCadiz</AssemblyName>
+    <RootNamespace>PaginasAmarillasAytoCadiz</RootNamespace>
+    <Description>Páginas Amarillas del Ayuntamiento de Cádiz — buscador de contactos y personas de referencia</Description>
+  </PropertyGroup>
+</Project>

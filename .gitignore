@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+dist/
+*.class
+*.jar
+*.zip
+!dist/.gitkeep
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
