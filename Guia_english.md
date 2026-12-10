@@ -113,6 +113,10 @@ GitHub (`BENDER35/paginas-amarillas-ayuntamiento-cadiz`) and GitLab
   `mirror-a-github` job in `.gitlab-ci.yml` (uses the `GITHUB_TOKEN` variable).
   Both run `git push --mirror`: they copy branches and tags **without creating
   commits**, so no infinite loops form (the other side already has that commit).
+  In addition, `.github/workflows/espejo-gitlab-a-github-programado.yml` runs every
+  15 minutes and mirrors to GitHub whatever GitLab has extra (fast-forward only;
+  on divergence it touches nothing). So the mirror works even if the GitLab CI
+  runner quota is exhausted.
 - **On your machine:** `bash scripts/mirror_push.sh` (push to both) and
   `bash scripts/mirror_sync.sh` (bidirectional: if one side is ahead it pushes to
   the other; if both have new commits it merges and pushes the result).

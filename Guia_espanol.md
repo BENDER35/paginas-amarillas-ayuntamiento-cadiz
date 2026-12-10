@@ -115,6 +115,10 @@ GitHub (`BENDER35/paginas-amarillas-ayuntamiento-cadiz`) y GitLab
   `mirror-a-github` de `.gitlab-ci.yml` (usa la variable `GITHUB_TOKEN`).
   Ambos hacen `git push --mirror`: copian ramas y tags **sin crear commits**, por eso
   no se forman bucles infinitos (el otro lado ya tiene ese mismo commit).
+  Además, `.github/workflows/espejo-gitlab-a-github-programado.yml` se ejecuta cada
+  15 minutos y refleja en GitHub lo que GitLab tenga de más (solo fast-forward;
+  si hubiera divergencia no toca nada). Así el espejo funciona incluso si la
+  cuota de runners de GitLab CI está agotada.
 - **En tu ordenador:** `bash scripts/mirror_push.sh` (subir a ambos) y
   `bash scripts/mirror_sync.sh` (bidireccional: si un lado va por delante empuja al
   otro; si los dos tienen commits nuevos, los fusiona y sube el resultado).
