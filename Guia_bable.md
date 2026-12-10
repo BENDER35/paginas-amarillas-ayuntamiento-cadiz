@@ -115,6 +115,10 @@ GitHub (`BENDER35/paginas-amarillas-ayuntamiento-cadiz`) y GitLab
   `mirror-a-github` de `.gitlab-ci.yml` (usa la variable `GITHUB_TOKEN`).
   Dambos faen `git push --mirror`: copien cañes y etiquetes **sin crear commits**,
   por eso nun se formen bucles infinitos (l'otru llau yá tien esi mesmu commit).
+  Amás, `.github/workflows/espejo-gitlab-a-github-programado.yml` execútase cada
+  15 minutos y refléxase en GitHub lo que GitLab tenga de más (solo fast-forward;
+  si hubiera diverxencia nun toca nada). Asina l'espeyu funciona mesmo si la
+  cuota de runners de GitLab CI ta escosada.
 - **Nel to ordenador:** `bash scripts/mirror_push.sh` (xubir a dambos) y
   `bash scripts/mirror_sync.sh` (bidireccional: si un llau va per delantre empuxa
   al otru; si dambos tienen commits nuevos, funde y xube'l resultáu).

@@ -117,6 +117,10 @@ GitHub (`BENDER35/paginas-amarillas-ayuntamiento-cadiz`) eta GitLab
   (`GITHUB_TOKEN` aldagaia erabiltzen du). Biek `git push --mirror` egiten dute:
   adarrak eta etiketak kopiatzen dituzte **commit berririk sortu gabe**, horrela ez
   dago amaierarik gabeko begiztarik (beste aldeak commit hori jada du).
+  Gainera, `.github/workflows/espejo-gitlab-a-github-programado.yml` 15 minutiro
+  exekutatzen da eta GitLabek soberan duena GitHub-era islatzen du (fast-forward
+  bakarrik; desbideratzerik badago, ez du ezer ukitzen). Horrela ispilua funtzionatzen
+  du GitLab CIko runneren kuota agortuta egon arren.
 - **Zure ordenagailuan:** `bash scripts/mirror_push.sh` (bi aldeetara igo) eta
   `bash scripts/mirror_sync.sh` (bidirekzionala: alde bat aurrerago badago bestera
   bultzatzen du; biek commit berriak badituzte, fusionatu eta emaitza igotzen du).
