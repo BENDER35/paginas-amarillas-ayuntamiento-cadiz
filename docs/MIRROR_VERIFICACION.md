@@ -31,7 +31,12 @@ Como espejar referencias no crea commits nuevos, los dos espejos no forman bucle
 
 - [x] **GitHub → GitLab:** push a GitHub del commit inicial; la acción
       `Mirror GitHub -> GitLab` terminó en *success* y `origin/main` == `gitlab/main`.
-- [x] **GitLab → GitHub:** (ver última sección tras ejecutarla.)
+- [x] **GitLab → GitHub:** commit `fd6a869` creado y subido **solo a GitLab**;
+      el workflow programado lo reflejó en GitHub (`origin/main` lo alcanzó) sin
+      intervención manual. La pipeline de GitLab CI de ese commit también falló por
+      `ci_quota_exceeded`, así que en esta ocasión actuó el espejo programado; el
+      job `mirror-a-github` de `.gitlab-ci.yml` queda listo para cuando la cuota
+      de runners se renueve.
 - [x] **Sincronización local:** `scripts/mirror_sync.sh --dry-run`.
 - [x] **Pruebas del programa:** `bash tests/probar.sh` → TODO CORRECTO
       (Java 12 checks + .NET 11 checks; el `.exe` de Windows además se ejecutó
@@ -39,4 +44,7 @@ Como espejar referencias no crea commits nuevos, los dos espejos no forman bucle
 
 ## Resultado GitLab → GitHub
 
-(Pendiente de rellenar con el SHA del commit de prueba creado solo en GitLab.)
+Confirmado el 2026-12-10: `fd6a869` (solo en GitLab) → `origin/main == gitlab/main == fd6a869`
+tras ejecutarse `Espejo GitLab -> GitHub (programado)` (success). Ambos repos
+quedan idénticos; el commit que actualiza este registro se publicó en GitHub y
+se espejó a GitLab por el workflow `Mirror GitHub -> GitLab` (success).
